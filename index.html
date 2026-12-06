@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="reels.jpg">
+<link rel="preload" as="image" href="why.jpg">
 <style>
   :root{
     --ink:#12100c; --ink-2:#1c1812; --ink-3:#2a241b;
@@ -77,7 +77,7 @@
   .hero-note span{display:inline-flex;align-items:center;gap:6px}
   .hero-note span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 
-  .showcase{position:relative;justify-self:center;width:min(100%,380px)}
+  .showcase{position:relative;justify-self:center;width:min(100%,420px)}
   .showcase::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(201,166,107,.35);border-radius:34px}
   .showcase img{border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(201,166,107,.25)}
 
@@ -114,7 +114,7 @@
   .events{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .event{position:relative;background:linear-gradient(180deg,#fffdf8 0%,#f5ecdc 100%);border:1px solid #eadcc2;border-radius:20px;padding:26px 14px 22px;text-align:center;box-shadow:0 14px 30px -24px rgba(120,90,40,.6)}
   .event::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,166,107,.22);border-radius:15px;pointer-events:none}
-  .event .emoji{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#fff;border:1px solid #eadcc2;font-size:27px;line-height:1}
+  .event .photo{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;background:#efe4cf;border:3px solid #fff;box-shadow:0 0 0 1px var(--gold),0 10px 22px -12px rgba(80,55,20,.6)}
   .event b{display:block;font-family:var(--display);font-size:20px;font-weight:700}
   .event small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 
@@ -200,7 +200,7 @@
         <div class="hero-note"><span>מענה מהיר</span><span>בדיקת זמינות לתאריך שלכם</span></div>
       </div>
       <div class="showcase">
-        <img src="reels.jpg" width="720" height="1279" alt="עמדת Leave a Message של Twist Events – טלפון עם שפופרת ומסך וידאו באירוע מעוצב">
+        <img src="why.jpg" width="900" height="1125" alt="למה לבחור ב-Twist Events – עמדת Leave a Message: קל לתפעול, עיצוב מרשים, מזכרת מצולמת וחוויה מרגשת">
       </div>
     </div>
   </div>
@@ -253,10 +253,10 @@
       <h2>כל אירוע שראוי לזכור</h2>
     </div>
     <div class="events reveal">
-      <div class="event"><span class="emoji">💍</span><b>חתונות</b><small>ברכות מכל האורחים</small></div>
-      <div class="event"><span class="emoji">🎉</span><b>בר/בת מצווה</b><small>מזכרת לכל החיים</small></div>
-      <div class="event"><span class="emoji">🎂</span><b>ימי הולדת</b><small>הפתעה שכולם זוכרים</small></div>
-      <div class="event"><span class="emoji">🏢</span><b>אירועי חברה</b><small>חוויה לעובדים ולאורחים</small></div>
+      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=240&h=240&fit=crop&crop=faces,entropy&q=75" width="120" height="120" loading="lazy" alt="חתן וכלה מחובקים"><b>חתונות</b><small>ברכות מכל האורחים</small></div>
+      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1792587716357-32a29eca7629?w=240&h=240&fit=crop&crop=faces,entropy&q=75" width="120" height="120" loading="lazy" alt="הורים מנשקים את חתן בר המצווה"><b>בר/בת מצווה</b><small>מזכרת לכל החיים</small></div>
+      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1545696563-af8f6ec2295a?w=240&h=240&fit=crop&crop=entropy&q=75" width="120" height="120" loading="lazy" alt="עוגת יום הולדת עם נרות דולקים"><b>ימי הולדת</b><small>הפתעה שכולם זוכרים</small></div>
+      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1768508950719-4d76978fdf44?w=240&h=240&fit=crop&crop=faces,entropy&q=75" width="120" height="120" loading="lazy" alt="אורחים באירוע חברה חגיגי"><b>אירועי חברה</b><small>חוויה לעובדים ולאורחים</small></div>
     </div>
   </div>
 </section>
