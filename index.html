@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="why.jpg">
+<link rel="preload" as="image" href="poster.jpg">
 <style>
   :root{
     --ink:#12100c; --ink-2:#1c1812; --ink-3:#2a241b;
@@ -82,6 +82,15 @@
   .hero-note span{display:inline-flex;align-items:center;gap:6px}
   .hero-note span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 
+  .hero-video{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--ink) url(poster.jpg) center/cover no-repeat}
+  .hero-video video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+  .hero-video video.on{opacity:1}
+  .hero-video::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(18,16,12,.7) 0%,rgba(18,16,12,.38) 35%,rgba(18,16,12,.62) 70%,var(--ink) 100%)}
+  .hero-grid{min-height:min(76svh,740px)}
+  .hero h1,.hero .lead,.brand-xl,.eyebrow{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+  .hero .lead{color:#e9e1d2}
+
   .showcase{position:relative;justify-self:center;width:min(100%,420px)}
   .showcase::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(201,166,107,.35);border-radius:34px}
   .showcase img{border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(201,166,107,.25)}
@@ -114,6 +123,25 @@
   .point .ic svg{width:20px;height:20px}
   .point h3{font-size:17px;font-weight:700}
   .point p{color:var(--muted);font-size:15px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .gallery button{all:unset;box-sizing:border-box;cursor:zoom-in;position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;
+    box-shadow:0 0 0 1px rgba(201,166,107,.35),0 18px 34px -22px rgba(18,16,12,.55);-webkit-tap-highlight-color:transparent}
+  .gallery button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+  .gallery button.wide{grid-column:1/-1;aspect-ratio:4/3}
+  @media (hover:hover) and (pointer:fine){.gallery button:hover img{transform:scale(1.04)}}
+  .lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100svh;background:transparent;color:#fff}
+  .lb::backdrop{background:rgba(10,9,7,.97)}
+  .lb[open]{display:grid;place-items:center}
+  .lb img{max-width:94vw;max-height:84svh;border-radius:12px;object-fit:contain}
+  .lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,166,107,.5);
+    background:rgba(18,16,12,.6);color:var(--gold-2);font:400 28px/1 var(--body);cursor:pointer;padding:0}
+  .lb .x{top:16px;left:16px}
+  .lb .prev{right:12px;top:50%;transform:translateY(-50%)}
+  .lb .next{left:12px;top:50%;transform:translateY(-50%)}
+  .lb .count{position:absolute;bottom:18px;left:0;right:0;direction:ltr;text-align:center;color:var(--gold-2);font-size:14px;letter-spacing:.1em}
 
   /* events */
   .events{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -162,9 +190,15 @@
 
   /* ---------- desktop ---------- */
   @media (min-width:860px){
-    .hero-grid{grid-template-columns:1.1fr .9fr;padding:40px 0 90px}
+    .hero-grid{grid-template-columns:minmax(0,620px);padding:40px 0 90px}
+    .hero-video{inset:50% auto auto max(4vw,calc((100vw - 1080px)/2 + 22px));transform:translateY(-46%);width:min(30vw,340px);aspect-ratio:9/16;border-radius:26px;
+      box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(201,166,107,.35);z-index:0}
+    .hero-video::after{background:linear-gradient(180deg,transparent 70%,rgba(18,16,12,.35))}
     .split{grid-template-columns:1fr 1fr;gap:56px}
     .events{grid-template-columns:repeat(4,1fr)}
+    .gallery{grid-template-columns:repeat(4,1fr);gap:14px}
+    .gallery button.wide{grid-column:span 2;aspect-ratio:auto}
+    .split.with-img{grid-template-columns:1.15fr .85fr}
     .steps{grid-template-columns:repeat(4,1fr)}
     .sticky{display:none}
     footer{padding-bottom:26px}
@@ -188,6 +222,9 @@
 </svg>
 
 <header class="hero" id="top">
+  <div class="hero-video" aria-hidden="true">
+    <video id="bgv" muted playsinline autoplay preload="auto" poster="poster.jpg" disablepictureinpicture></video>
+  </div>
   <div class="wrap">
     <div class="topbar">
       <nav class="top-social" aria-label="רשתות חברתיות">
@@ -211,9 +248,6 @@
         </div>
         <div class="hero-note"><span>מענה מהיר</span><span>בדיקת זמינות לתאריך שלכם</span></div>
       </div>
-      <div class="showcase">
-        <img src="why.jpg" width="900" height="1125" alt="למה לבחור ב-Twist Events – עמדת Leave a Message: קל לתפעול, עיצוב מרשים, מזכרת מצולמת וחוויה מרגשת">
-      </div>
     </div>
   </div>
 </header>
@@ -236,12 +270,11 @@
 </div>
 
 <section class="block">
-  <div class="wrap split">
+  <div class="wrap split with-img">
     <div class="reveal">
       <div class="eyebrow">החוויה</div>
       <p class="quote" style="margin-top:12px">בסוף הערב נשארות התמונות. <em>אבל הקולות של האנשים שאתם אוהבים</em> – אותם תרצו לשמוע שוב ושוב.</p>
-    </div>
-    <div class="points reveal">
+      <div class="points" style="margin-top:28px">
       <div class="point">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
         <div><h3>פשוט לאורחים</h3><p>מרימים שפופרת, מדברים מהלב – בלי אפליקציות ובלי הסברים.</p></div>
@@ -254,6 +287,28 @@
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></div>
         <div><h3>מזכרת אישית ומרגשת</h3><p>ברכות אמיתיות, בווידאו ובקול, שתשמרו לשנים.</p></div>
       </div>
+      </div>
+    </div>
+    <div class="showcase reveal">
+      <img src="why.jpg" width="900" height="1125" loading="lazy" alt="למה לבחור ב-Twist Events – עמדת Leave a Message: קל לתפעול, עיצוב מרשים, מזכרת מצולמת וחוויה מרגשת">
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">גלריה</div>
+      <h2>רגעים מהאירועים שלנו</h2>
+    </div>
+    <div class="gallery reveal">
+      <button type="button"><img src="g/3.jpg" width="900" height="1200" loading="lazy" alt="אורחת משאירה ברכה בשפופרת מול עמדת Leave a Message"></button>
+      <button type="button"><img src="g/4.jpg" width="900" height="1200" loading="lazy" alt="עמדת Leave a Message עם שלט לב מואר באירוע בגן"></button>
+      <button type="button"><img src="g/1.jpg" width="900" height="1200" loading="lazy" alt="עמדת Leave a Message על שולחן עם פמפס ותפריט השראה לברכות"></button>
+      <button type="button"><img src="g/5.jpg" width="900" height="1200" loading="lazy" alt="אורחת מקליטה ברכה בווידאו בעמדה"></button>
+      <button type="button"><img src="g/6.jpg" width="900" height="1200" loading="lazy" alt="אב ובניו משאירים ברכה יחד בעמדה המוארת"></button>
+      <button type="button"><img src="g/2.jpg" width="900" height="1200" loading="lazy" alt="טלפון וינטג׳ לברכות קוליות עם תפריט השראה"></button>
+      <button type="button" class="wide"><img src="g/7.jpg" width="900" height="675" loading="lazy" alt="אורח בחליפה משאיר ברכה בעמדה בגן האירועים"></button>
     </div>
   </div>
 </section>
@@ -309,6 +364,14 @@
   </div>
 </footer>
 
+<dialog class="lb" id="lb" aria-label="גלריית תמונות">
+  <img id="lbimg" alt="">
+  <button class="x" type="button" aria-label="סגירה">×</button>
+  <button class="prev" type="button" aria-label="התמונה הקודמת">›</button>
+  <button class="next" type="button" aria-label="התמונה הבאה">‹</button>
+  <div class="count" id="lbcount"></div>
+</dialog>
+
 <div class="sticky" id="sticky">
   <a class="btn btn-wa" data-wa href="https://wa.me/972542133481"><svg aria-hidden="true"><use href="#wa"/></svg>שלחו לנו הודעה בוואטסאפ</a>
 </div>
@@ -320,6 +383,36 @@
     a.href = "https://wa.me/972542133481?text=" + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
   });
+
+  // Background videos: silent, one after another, in a loop
+  (function () {
+    var v = document.getElementById("bgv"), list = ["v1.mp4", "v2.mp4", "v3.mp4"], i = 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.remove(); return; }
+    v.muted = true; v.defaultMuted = true;
+    function play(n) { i = n % list.length; v.src = list[i]; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.addEventListener("playing", function () { v.classList.add("on"); });
+    v.addEventListener("ended", function () { play(i + 1); });
+    play(0);
+  })();
+
+  // Gallery lightbox
+  (function () {
+    var btns = [].slice.call(document.querySelectorAll(".gallery button")), lb = document.getElementById("lb"),
+        img = document.getElementById("lbimg"), cnt = document.getElementById("lbcount"), cur = 0;
+    if (!lb.showModal) return;
+    function show(n) { cur = (n + btns.length) % btns.length; var s = btns[cur].querySelector("img");
+      img.src = s.src; img.alt = s.alt; cnt.textContent = (cur + 1) + " / " + btns.length; }
+    btns.forEach(function (b, n) { b.addEventListener("click", function () { show(n); lb.showModal(); }); });
+    lb.querySelector(".x").onclick = function () { lb.close(); };
+    lb.querySelector(".next").onclick = function () { show(cur + 1); };
+    lb.querySelector(".prev").onclick = function () { show(cur - 1); };
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur + 1); if (e.key === "ArrowRight") show(cur - 1); });
+    var x0 = null;
+    lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(dx < 0 ? cur + 1 : cur - 1); });
+  })();
 
   if ("IntersectionObserver" in window) {
     // Sticky button appears once the hero's buttons are scrolled past
