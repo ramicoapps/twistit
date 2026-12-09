@@ -211,6 +211,39 @@
     .feat{padding:22px 6px}
     .feat small{display:none}
   }
+
+  /* ---------- limited-time offer ---------- */
+  .promo{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0;color:#fff}
+  .promo[open]{display:grid;place-items:center}
+  .promo::backdrop{background:rgba(10,9,7,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .promo-card{position:relative;width:min(92vw,400px);padding:34px 26px 22px;text-align:center;border-radius:24px;
+    background:radial-gradient(90% 60% at 50% 0%,rgba(201,166,107,.28),transparent 70%),var(--ink);
+    box-shadow:0 40px 90px -20px rgba(0,0,0,.8),0 0 0 1px rgba(201,166,107,.45)}
+  .promo-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,166,107,.22);border-radius:18px;pointer-events:none}
+  .promo[open] .promo-card{animation:promoIn .45s var(--ease-out)}
+  @keyframes promoIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+  @media (prefers-reduced-motion:reduce){.promo[open] .promo-card{animation:none}}
+  .promo-x{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,166,107,.4);background:transparent;color:var(--gold-2);font:400 22px/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0;z-index:1}
+  .promo-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(201,166,107,.14);border:1px solid rgba(201,166,107,.5);color:var(--gold-2);font-size:13px;font-weight:700;letter-spacing:.04em}
+  .promo-big{font-family:var(--brand);font-weight:700;font-size:84px;line-height:1;margin:14px 0 2px;direction:ltr;
+    background:linear-gradient(180deg,#f3e5c4 0%,#c9a66b 55%,#9b7c49 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .promo-big small{font-size:30px;margin-inline-start:4px}
+  .promo h2,.promo-band h2{font-family:var(--display);line-height:1.25}
+  .promo h2{font-size:25px;margin:4px 0 6px}
+  .promo h2 em,.promo-band h2 em{font-style:normal;color:var(--gold-2)}
+  .promo p,.promo-band p{color:var(--muted-dark);font-size:15px}
+  .promo-timer{display:flex;justify-content:center;gap:8px;margin:18px 0 20px}
+  .promo-timer div{min-width:62px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(201,166,107,.3)}
+  .promo-timer b{display:block;font:700 24px/1.1 var(--body);color:#fff;font-variant-numeric:tabular-nums}
+  .promo-timer span{font-size:11px;color:var(--muted-dark)}
+  .promo .btn{width:100%}
+  .promo-later{margin-top:10px;background:none;border:0;color:var(--muted-dark);font:500 14px var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px}
+  .promo-fine{margin-top:8px;font-size:11.5px !important;opacity:.75}
+  .promo-band{background:radial-gradient(70% 120% at 50% 0%,rgba(201,166,107,.22),transparent 70%),var(--ink-2);color:#fff;text-align:center;padding:40px 0 34px;border-top:1px solid rgba(201,166,107,.3)}
+  .promo-band h2{font-size:clamp(24px,5vw,34px);margin:12px 0 6px}
+  .promo-band p{font-size:14px}
+  .promo-band .btn{width:min(100%,420px)}
+  .promo-over .promo-band{display:none}
 </style>
 </head>
 <body>
@@ -354,6 +387,21 @@
   </div>
 </section>
 
+<section class="promo-band" id="promo-band">
+  <div class="wrap">
+    <span class="promo-tag">מבצע לזמן מוגבל</span>
+    <h2><em>10% הנחה</em> ל־10 המזמינים הראשונים</h2>
+    <p>על עמדת Leave a Message · בתוקף עד 1.1.2027 או עד ניצול 10 ההזמנות הראשונות</p>
+    <div class="promo-timer" aria-label="זמן שנותר למבצע">
+      <div><b data-t="d">00</b><span>ימים</span></div>
+      <div><b data-t="h">00</b><span>שעות</span></div>
+      <div><b data-t="m">00</b><span>דקות</span></div>
+      <div><b data-t="s">00</b><span>שניות</span></div>
+    </div>
+    <a class="btn btn-wa" data-wa href="https://wa.me/972542133481"><svg aria-hidden="true"><use href="#wa"/></svg>אני רוצה את ההנחה</a>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div>© Twist Events · אטרקציות לאירועים</div>
@@ -365,6 +413,25 @@
     </div>
   </div>
 </footer>
+
+<dialog class="promo" id="promo" aria-labelledby="promo-title">
+  <div class="promo-card">
+    <button class="promo-x" type="button" aria-label="סגירה" data-close>×</button>
+    <span class="promo-tag">מבצע לזמן מוגבל</span>
+    <div class="promo-big">10<small>%</small></div>
+    <h2 id="promo-title">הנחה ל־<em>10 המזמינים הראשונים</em></h2>
+    <p>על עמדת Leave a Message לאירוע שלכם</p>
+    <div class="promo-timer" aria-label="זמן שנותר למבצע">
+      <div><b data-t="d">00</b><span>ימים</span></div>
+      <div><b data-t="h">00</b><span>שעות</span></div>
+      <div><b data-t="m">00</b><span>דקות</span></div>
+      <div><b data-t="s">00</b><span>שניות</span></div>
+    </div>
+    <a class="btn btn-wa" data-wa href="https://wa.me/972542133481"><svg aria-hidden="true"><use href="#wa"/></svg>אני רוצה את ההנחה</a>
+    <button class="promo-later" type="button" data-close>אולי אחר כך</button>
+    <p class="promo-fine">בתוקף עד 1.1.2027 או עד ניצול 10 ההזמנות הראשונות, המוקדם מביניהם.</p>
+  </div>
+</dialog>
 
 <dialog class="lb" id="lb" aria-label="גלריית תמונות">
   <img id="lbimg" alt="">
@@ -380,7 +447,13 @@
 
 <script>
   // Pre-filled WhatsApp message on every WhatsApp link
-  var msg = "היי, ראיתי את המודעה ואשמח לפרטים על עמדת Leave a Message";
+  // Offer ends after 1.1.2027 (Israel time): popup + footer offer disappear, buttons go back to the regular message
+  var PROMO_END = new Date("2027-01-01T23:59:59+02:00");
+  var promoOn = Date.now() <= PROMO_END;
+  if (!promoOn) document.documentElement.classList.add("promo-over");
+  var msg = promoOn
+    ? "היי! אני רוצה להזמין עמדת Leave a Message במבצע 10% הנחה. אשמח לבדוק זמינות לתאריך האירוע שלי"
+    : "היי, הגעתי מהאתר ואשמח לקבל פרטים והצעת מחיר על עמדת Leave a Message לאירוע שלי";
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     a.href = "https://wa.me/972542133481?text=" + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
@@ -414,6 +487,33 @@
     lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) show(dx < 0 ? cur + 1 : cur - 1); });
+  })();
+
+  // Offer countdown + popup (once per visit, after 6s or a third of the page)
+  (function () {
+    var d = document.getElementById("promo");
+    if (!promoOn) { if (d) d.remove(); var b = document.getElementById("promo-band"); if (b) b.remove(); return; }
+    var cells = document.querySelectorAll("[data-t]");
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var left = PROMO_END - Date.now();
+      if (left <= 0) { location.reload(); return; }
+      var t = Math.floor(left / 1000), v = { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+      [].forEach.call(cells, function (c) { c.textContent = pad(v[c.getAttribute("data-t")]); });
+    }
+    tick(); setInterval(tick, 1000);
+    if (!d || !d.showModal) return;
+    function open() {
+      try { if (sessionStorage.getItem("promoSeen")) return; sessionStorage.setItem("promoSeen", "1"); } catch (e) {}
+      if (d.open || document.querySelector("dialog[open]")) return;
+      d.showModal();
+    }
+    [].forEach.call(d.querySelectorAll("[data-close]"), function (b) { b.onclick = function () { d.close(); }; });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    setTimeout(open, 6000);
+    window.addEventListener("scroll", function onS() {
+      if (scrollY > document.documentElement.scrollHeight / 3) { window.removeEventListener("scroll", onS); open(); }
+    }, { passive: true });
   })();
 
   if ("IntersectionObserver" in window) {
