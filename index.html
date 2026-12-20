@@ -7,11 +7,17 @@
 <meta name="description" content="עמדת Leave a Message של Twist It – האורחים מרימים שפופרת ומשאירים לכם ברכה מרגשת בווידאו או בהקלטה קולית. חתונות, בר/בת מצווה, ימי הולדת ואירועי חברה.">
 <meta property="og:title" content="Twist It | עמדת Leave a Message לאירועים">
 <meta property="og:description" content="האורחים מרימים שפופרת ומשאירים לכם ברכה מרגשת בווידאו או בהקלטה קולית.">
-<meta property="og:image" content="https://ramicoapps.github.io/twistit/hero.jpg">
+<meta property="og:image" content="https://ramicoapps.github.io/twistit/ad.jpg">
+<meta property="og:image:width" content="1122">
+<meta property="og:image:height" content="1402">
+<meta property="og:image:alt" content="עמדת Leave a Message של Twist It באירוע">
 <meta property="og:url" content="https://ramicoapps.github.io/twistit/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#12100c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -21,7 +27,7 @@
     --ink:#12100c; --ink-2:#1c1812; --ink-3:#2a241b;
     --gold:#c9a66b; --gold-2:#e6d2a8; --gold-3:#8f7344;
     --cream:#faf6ee; --paper:#fffdf8; --muted:#6b6257; --muted-dark:#b9ad9a;
-    --wa:#1fa855; --wa-dark:#168a45;
+    --wa:#14803f; --wa-dark:#106b34;
     --display:"Frank Ruhl Libre","Heebo",Georgia,serif;
     --body:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
     --brand:"Cinzel","Frank Ruhl Libre",Georgia,serif;
@@ -39,7 +45,7 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;font:700 18px/1.2 var(--body);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s var(--ease-out),background-color .2s ease,box-shadow .2s ease,border-color .2s ease}
   .btn:active{transform:scale(.97)}
   .btn svg{width:23px;height:23px;flex:none}
-  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 30px -14px rgba(31,168,85,.85)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 30px -14px rgba(20,128,63,.85)}
   .btn-ghost{color:var(--gold-2);border:1px solid rgba(201,166,107,.45);background:transparent}
   @media (hover:hover) and (pointer:fine){
     .btn-wa:hover{background:var(--wa-dark)}
@@ -68,7 +74,7 @@
   .hero-grid > *{min-width:0}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:500;font-size:14px;letter-spacing:.06em}
   .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
-  .brand-xl{font-family:var(--brand);font-weight:700;direction:ltr;letter-spacing:.08em;line-height:1;margin:14px 0 6px;
+  .brand-xl{font-family:var(--brand);font-weight:700;direction:ltr;text-align:right;letter-spacing:.08em;line-height:1;margin:14px 0 6px;
     font-size:clamp(28px,8.4vw,74px);letter-spacing:.04em;white-space:nowrap;
     background:linear-gradient(180deg,#f3e5c4 0%,#c9a66b 55%,#9b7c49 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .ornament{display:flex;align-items:center;gap:12px;max-width:320px;margin:14px 0 22px}
@@ -264,7 +270,7 @@
         <a href="https://www.instagram.com/twist_it1/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg aria-hidden="true"><use href="#ig"/></svg></a>
         <a href="https://www.tiktok.com/@twistit16" target="_blank" rel="noopener" aria-label="טיקטוק"><svg aria-hidden="true"><use href="#tt"/></svg></a>
       </nav>
-      <a class="wa-mini" data-wa href="https://wa.me/972542133481"><svg aria-hidden="true"><use href="#wa"/></svg><span>054-213-3481</span></a>
+      <a class="wa-mini" aria-label="וואטסאפ 054-213-3481" data-wa href="https://wa.me/972542133481"><svg aria-hidden="true"><use href="#wa"/></svg><span>054-213-3481</span></a>
     </div>
 
     <div class="hero-grid">
@@ -355,10 +361,10 @@
       <h2>כל אירוע שראוי לזכור</h2>
     </div>
     <div class="events reveal">
-      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=240&h=240&fit=crop&crop=faces,entropy&q=75" width="120" height="120" loading="lazy" alt="חתן וכלה מחובקים"><b>חתונות</b><small>ברכות מכל האורחים</small></div>
-      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1792587716357-32a29eca7629?w=240&h=240&fit=crop&crop=faces,entropy&q=75" width="120" height="120" loading="lazy" alt="הורים מנשקים את חתן בר המצווה"><b>בר/בת מצווה</b><small>מזכרת לכל החיים</small></div>
-      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1545696563-af8f6ec2295a?w=240&h=240&fit=crop&crop=entropy&q=75" width="120" height="120" loading="lazy" alt="עוגת יום הולדת עם נרות דולקים"><b>ימי הולדת</b><small>הפתעה שכולם זוכרים</small></div>
-      <div class="event"><img class="photo" src="https://images.unsplash.com/photo-1768508950719-4d76978fdf44?w=240&h=240&fit=crop&crop=faces,entropy&q=75" width="120" height="120" loading="lazy" alt="אורחים באירוע חברה חגיגי"><b>אירועי חברה</b><small>חוויה לעובדים ולאורחים</small></div>
+      <div class="event"><img class="photo" src="e/wedding.jpg" width="120" height="120" loading="lazy" alt="חתן וכלה מחובקים"><b>חתונות</b><small>ברכות מכל האורחים</small></div>
+      <div class="event"><img class="photo" src="e/bar-mitzvah.jpg" width="120" height="120" loading="lazy" alt="הורים מנשקים את חתן בר המצווה"><b>בר/בת מצווה</b><small>מזכרת לכל החיים</small></div>
+      <div class="event"><img class="photo" src="e/birthday.jpg" width="120" height="120" loading="lazy" alt="עוגת יום הולדת עם נרות דולקים"><b>ימי הולדת</b><small>הפתעה שכולם זוכרים</small></div>
+      <div class="event"><img class="photo" src="e/corporate.jpg" width="120" height="120" loading="lazy" alt="אורחים באירוע חברה חגיגי"><b>אירועי חברה</b><small>חוויה לעובדים ולאורחים</small></div>
     </div>
   </div>
 </section>
@@ -404,7 +410,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© Twist It · אטרקציות לאירועים</div>
+    <div>© Twist It · אטרקציות לאירועים · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="social">
       <a href="https://www.instagram.com/twist_it1/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg aria-hidden="true"><use href="#ig"/></svg></a>
       <a href="https://www.facebook.com/share/1FeQZyTE8H/" target="_blank" rel="noopener" aria-label="פייסבוק"><svg aria-hidden="true"><use href="#fb"/></svg></a>
